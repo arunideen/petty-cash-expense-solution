@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Float Reconciliation</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('pc')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Float Reconciliation</h1>
+      <div class="spacer"></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row" style="align-items:center">
+        <div>
+          <h2 style="margin:0;font-size:20px">RECON-0021 · Float NBO-01</h2>
+          <div class="muted small" style="margin-top:3px">Cash count by J. Mwangi · 29 Jun 2026 18:00</div>
+        </div>
+        <div class="right"><span class="badge amber">Variance · pending approval</span></div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.3">
+          <div class="hd"><h3>Denomination count</h3></div>
+          <div class="bd" style="padding:6px 0">
+            <table class="table">
+              <thead><tr><th>Denomination</th><th class="num">Count</th><th class="num">Value (KES)</th></tr></thead>
+              <tbody>
+                <tr><td>KES 1,000</td><td class="num">28</td><td class="num">28,000</td></tr>
+                <tr><td>KES 500</td><td class="num">18</td><td class="num">9,000</td></tr>
+                <tr><td>KES 200</td><td class="num">12</td><td class="num">2,400</td></tr>
+                <tr><td>KES 100</td><td class="num">15</td><td class="num">1,500</td></tr>
+                <tr><td>KES 50</td><td class="num">8</td><td class="num">400</td></tr>
+                <tr><td>Coins</td><td class="num">—</td><td class="num">100</td></tr>
+              </tbody>
+            </table>
+            <div class="row" style="justify-content:flex-end;margin-top:8px;padding-right:10px">Counted total <b style="font-size:16px;margin-left:10px">KES 41,400.00</b></div>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+          <div class="card">
+            <div class="hd"><h3>Reconciliation</h3></div>
+            <div class="bd">
+              <div class="kvlist">
+                <div class="r"><span class="k">Book balance (ledger)</span><span class="b">KES 41,600.00</span></div>
+                <div class="r"><span class="k">Counted (physical)</span><span class="b">KES 41,400.00</span></div>
+                <div class="r"><span class="k">Variance</span><span class="b" style="color:var(--red)">- KES 200.00 (short)</span></div>
+              </div>
+              <div class="note" style="margin-top:14px;border-left-color:var(--amber)">
+                Variance posts to <b>Cash Over/Short</b> via a stricter approval matrix (Branch Manager → Finance Manager) before the float is confirmed.
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <a class="btn primary" href="#">Submit variance</a>
+                <a class="btn ghost" href="#">Recount</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Custodian</h3></div>
+            <div class="bd kvlist">
+              <div class="r"><span class="k">Custodian</span><span>J. Mwangi</span></div>
+              <div class="r"><span class="k">Last reconciled</span><span>14 Jun 2026</span></div>
+              <div class="r"><span class="k">Variance history (90d)</span><span class="badge green">within tolerance</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

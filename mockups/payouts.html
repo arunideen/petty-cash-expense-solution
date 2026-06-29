@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Payouts</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('payouts')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Payouts</h1>
+      <div class="spacer"></div>
+      <div class="switch"><span class="dot"></span>Acme Holdings <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="tabs"><div class="tab active">Release queue</div><div class="tab">Payout register</div><div class="tab">Providers</div></div>
+
+      <div class="row">
+        <div class="card" style="flex:1.2">
+          <div class="hd"><h3>Release · PO-2026-0188</h3><span class="badge blue right">approved &amp; posted</span></div>
+          <div class="bd">
+            <div class="form">
+              <div class="field"><label>Source document</label><div class="input">PCV/HQ-NBO/2026/00058</div></div>
+              <div class="field"><label>Amount</label><div class="input"><b>KES 50,200.00</b></div></div>
+              <div class="field"><label>Beneficiary</label><div class="input">Rapid Repairs Co <span class="badge green">bank verified</span></div></div>
+              <div class="field"><label>Bank account</label><div class="input">HDFC •••• 4471 · HDFC0001234</div></div>
+              <div class="field"><label>Rail</label><div class="input sel">IMPS <span class="caret">▾</span></div></div>
+              <div class="field"><label>Idempotency key</label><div class="input"><span class="code">po_0188_8f3a…d2</span></div></div>
+            </div>
+            <div class="note" style="margin-top:16px;border-left-color:var(--green)">
+              <b>Maker–checker:</b> you are releasing as <b>Payout Releaser</b>. Approved by <b>A. George</b> — <b>releaser ≠ approver</b> enforced. Beneficiary penny-drop verified 27 Jun.
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px">
+              <a class="btn primary" href="#">Release payout</a>
+              <a class="btn ghost" href="#">Hold</a>
+              <span class="right muted small">Idempotency key prevents double-payment on retry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Lifecycle</h3></div>
+          <div class="bd">
+            <div class="chain">
+              <div class="step"><div class="ic done">✓</div><div class="ln"><div class="who">Approved &amp; posted</div><div class="meta">today 09:31</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic now">⤴</div><div class="ln"><div class="who">Release <span class="badge indigo">your action</span></div><div class="meta">create payout · idempotency key</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic wait">~</div><div class="ln"><div class="who muted">Processing</div><div class="meta">provider → bank rail</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic wait">✓</div><div class="ln"><div class="who muted">Processed</div><div class="meta">signed webhook → UTR → reconcile → paid</div></div></div>
+            </div>
+            <div class="note" style="margin-top:6px">Missed webhook? A status-poll fallback reconciles automatically.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Payout register</h3><span class="right muted small">RazorpayX · live</span></div>
+        <div class="bd" style="padding:6px 0">
+          <table class="table">
+            <thead><tr><th>Payout</th><th>Document</th><th>Beneficiary</th><th>Rail</th><th class="num">Amount</th><th class="num">Fee</th><th>UTR</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>PO-0187</b></td><td>EXP-01188</td><td>L. Kamau (employee)</td><td>UPI</td><td class="num">9,150</td><td class="num">2.00</td><td class="muted">N1837…4471</td><td><span class="badge green">processed</span></td></tr>
+              <tr><td><b>PO-0186</b></td><td>PCV-00051</td><td>Skyline Travel Ltd</td><td>NEFT</td><td class="num">38,200</td><td class="num">5.00</td><td class="muted">N1836…9920</td><td><span class="badge green">processed</span></td></tr>
+              <tr><td><b>PO-0185</b></td><td>BATCH-014</td><td>Metro Stationers</td><td>IMPS</td><td class="num">12,400</td><td class="num">5.00</td><td class="muted">—</td><td><span class="badge amber">processing</span></td></tr>
+              <tr><td><b>PO-0184</b></td><td>PCV-00049</td><td>Coastline Caterers</td><td>IMPS</td><td class="num">7,800</td><td class="num">—</td><td class="muted">—</td><td><span class="badge red">failed · retry</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

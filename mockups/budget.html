@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Budgets</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('budgets')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Budgets</h1>
+      <div class="spacer"></div>
+      <div class="switch">FY2026 <span class="caret">▾</span></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <a class="btn primary sm" href="#">New budget</a>
+      <div class="ava-top" style="margin-left:6px">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi"><div class="lab">Planned · this period</div><div class="val">KES 2,700,000</div></div>
+        <div class="kpi"><div class="lab">Reserved (approved, unposted)</div><div class="val">KES 392,400</div></div>
+        <div class="kpi"><div class="lab">Utilized (posted)</div><div class="val">KES 1,449,900</div></div>
+        <div class="kpi"><div class="lab">Available</div><div class="val">KES 857,700</div><div class="delta up">68% consumed</div></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Budget lines</h3><span class="sub">pre-commitment control · reserve at approval, consume at posting</span></div>
+        <div class="bd" style="padding:6px 0">
+          <table class="table">
+            <thead><tr><th>Category</th><th class="num">Planned</th><th class="num">Reserved</th><th class="num">Utilized</th><th class="num">Available</th><th style="width:170px">Utilization</th><th>Enforcement</th></tr></thead>
+            <tbody>
+              <tr><td>Travel</td><td class="num">900,000</td><td class="num">120,400</td><td class="num">528,000</td><td class="num">251,600</td><td><div class="bar"><i class="amber" style="width:72%"></i></div><div class="tiny muted" style="margin-top:3px">72%</div></td><td><span class="badge amber">Warn</span></td></tr>
+              <tr><td>Office Supplies</td><td class="num">300,000</td><td class="num">14,000</td><td class="num">109,000</td><td class="num">177,000</td><td><div class="bar"><i class="green" style="width:41%"></i></div><div class="tiny muted" style="margin-top:3px">41%</div></td><td><span class="badge gray">Off</span></td></tr>
+              <tr><td>Staff Welfare</td><td class="num">400,000</td><td class="num">38,000</td><td class="num">194,000</td><td class="num">168,000</td><td><div class="bar"><i class="green" style="width:58%"></i></div><div class="tiny muted" style="margin-top:3px">58%</div></td><td><span class="badge amber">Warn</span></td></tr>
+              <tr><td>Repairs &amp; Maintenance</td><td class="num">300,000</td><td class="num">50,200</td><td class="num">261,800</td><td class="num" style="color:var(--red)">-12,000</td><td><div class="bar"><i class="red" style="width:100%"></i></div><div class="tiny" style="margin-top:3px;color:var(--red)">104% · over</div></td><td><span class="badge red">Block</span></td></tr>
+              <tr><td>Utilities</td><td class="num">800,000</td><td class="num">169,800</td><td class="num">357,100</td><td class="num">273,100</td><td><div class="bar"><i class="green" style="width:33%"></i></div><div class="tiny muted" style="margin-top:3px">33%</div></td><td><span class="badge gray">Off</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Reservation ledger · Repairs &amp; Maintenance</h3></div>
+        <div class="bd" style="padding:6px 0">
+          <table class="table">
+            <thead><tr><th>Document</th><th>Event</th><th class="num">Amount</th><th>State</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>PCV-00058</td><td>Reserved at final approval</td><td class="num">50,200</td><td><span class="badge amber">reserved</span></td><td class="muted">today 09:31</td></tr>
+              <tr><td>PCV-00051</td><td>Consumed on posting</td><td class="num">38,200</td><td><span class="badge green">consumed</span></td><td class="muted">27 Jun</td></tr>
+              <tr><td>PCV-00047</td><td>Released on rejection</td><td class="num">9,000</td><td><span class="badge gray">released</span></td><td class="muted">25 Jun</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

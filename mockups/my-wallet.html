@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · My Wallet</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('wallet')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>My Wallet</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost sm" href="#">📷 New expense</a>
+      <a class="btn ghost sm" href="voucher.html">+ New voucher</a>
+      <a class="btn primary sm" href="#">+ New advance</a>
+      <div class="ava-top" style="margin-left:6px">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi"><div class="lab">My open requests</div><div class="val">6</div><div class="delta">KES 73,200 in flight</div></div>
+        <div class="kpi"><div class="lab">Awaiting my action</div><div class="val">5</div><div class="delta down">2 nearing SLA</div></div>
+        <div class="kpi"><div class="lab">Reimbursable to me</div><div class="val">KES 18,650</div><div class="delta">approved, unpaid</div></div>
+        <div class="kpi"><div class="lab">Outstanding advance</div><div class="val">KES 25,000</div><div class="delta">to settle</div></div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.3">
+          <div class="hd"><h3>Awaiting my action</h3><span class="right badge gray">5</span></div>
+          <div class="bd" style="padding:6px 0">
+            <table class="table">
+              <thead><tr><th>Document</th><th>Requester</th><th class="num">Amount</th><th>Flags</th><th>SLA</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><b>PCV-00058</b><div class="tiny muted">Repairs &amp; Maint.</div></td><td>F. Otieno</td><td class="num">50,200</td><td><span class="badge red">over budget</span></td><td><span class="badge amber">22h</span></td><td><a class="btn primary sm" href="approve.html">Review</a></td></tr>
+                <tr><td><b>EXP-01204</b><div class="tiny muted">Travel report</div></td><td>L. Kamau</td><td class="num">14,300</td><td><span class="badge green">clean</span></td><td><span class="badge gray">2d</span></td><td><a class="btn ghost sm" href="#">Review</a></td></tr>
+                <tr><td><b>PCV-00057</b><div class="tiny muted">Office supplies</div></td><td>A. Wanjiru</td><td class="num">6,800</td><td><span class="badge green">clean</span></td><td><span class="badge red">SLA 3h</span></td><td><a class="btn ghost sm" href="#">Review</a></td></tr>
+                <tr><td><b>TOPUP-0033</b><div class="tiny muted">Float KSM-03</div></td><td>A. Wanjiru</td><td class="num">80,000</td><td><span class="badge amber">low float</span></td><td><span class="badge gray">1d</span></td><td><a class="btn ghost sm" href="#">Review</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>My float · NBO-01</h3><span class="right badge amber">top-up due</span></div>
+          <div class="bd">
+            <div class="kvlist">
+              <div class="r"><span class="k">Book balance</span><span class="b">KES 320,000</span></div>
+              <div class="r"><span class="k">Pending vouchers</span><span>KES 278,400</span></div>
+              <div class="r"><span class="k">Available</span><span class="b" style="color:var(--amber)">KES 41,600</span></div>
+            </div>
+            <div class="bar" style="margin-top:12px"><i class="amber" style="width:87%"></i></div>
+            <div class="tiny muted" style="margin-top:6px">Below threshold (KES 50,000)</div>
+            <a class="btn primary sm" href="#" style="margin-top:14px">Request top-up</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>My requests</h3></div>
+        <div class="bd" style="padding:6px 0">
+          <table class="table">
+            <thead><tr><th>Document</th><th>Type</th><th class="num">Amount</th><th>State</th><th>Waiting on</th><th>Updated</th></tr></thead>
+            <tbody>
+              <tr><td><b>PCV-00059</b></td><td>Petty cash</td><td class="num">4,500</td><td><span class="badge amber">Under approval</span></td><td>Finance Manager (T2)</td><td class="muted">2h ago</td></tr>
+              <tr><td><b>EXP-01198</b></td><td>Expense report</td><td class="num">22,400</td><td><span class="badge blue">Submitted</span></td><td>Branch Manager (T1)</td><td class="muted">today</td></tr>
+              <tr><td><b>ADV-0044</b></td><td>Cash advance</td><td class="num">25,000</td><td><span class="badge green">Paid</span></td><td>—</td><td class="muted">3 Jun</td></tr>
+              <tr><td><b>EXP-01187</b></td><td>Expense report</td><td class="num">9,150</td><td><span class="badge red">Rejected</span></td><td>missing receipt</td><td class="muted">28 Jun</td></tr>
+              <tr><td><b>PCV-00041</b></td><td>Petty cash</td><td class="num">3,200</td><td><span class="badge green">Paid</span></td><td>—</td><td class="muted">26 Jun</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

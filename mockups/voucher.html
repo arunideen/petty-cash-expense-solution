@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Petty Cash Voucher</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('pc')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Petty Cash Voucher</h1>
+      <div class="spacer"></div>
+      <div class="switch"><span class="dot"></span>Acme Holdings <span class="caret">▾</span></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row" style="align-items:center">
+        <div>
+          <div class="row" style="align-items:center;gap:10px">
+            <h2 style="margin:0;font-size:20px">PCV/HQ-NBO/2026/00059</h2>
+            <span class="badge amber"><span class="dotg" style="background:#c9881a"></span> Under approval · Tier 2</span>
+          </div>
+          <div class="muted small" style="margin-top:3px">Created today 09:14 by Arun George · Float NBO-01</div>
+        </div>
+        <div class="right" style="display:flex;gap:8px">
+          <a class="btn ghost" href="#">Print</a>
+          <a class="btn primary" href="#">Submit</a>
+        </div>
+      </div>
+
+      <div class="aibanner">
+        <div class="sp">✦</div>
+        <div class="small"><b>Receipt scanned — fields pre-filled by AI.</b> Vendor, amount, date and category were extracted from <span class="code">taxi-receipt.jpg</span>. Review and confirm before submitting.</div>
+        <a class="btn ghost sm right" href="#">View extraction</a>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.7">
+          <div class="hd"><h3>Voucher details</h3></div>
+          <div class="bd">
+            <div class="form">
+              <div class="field"><label>Float</label><div class="input sel">NBO-01 · Nairobi HQ <span class="caret">▾</span></div></div>
+              <div class="field"><label>Date</label><div class="input">29 Jun 2026</div></div>
+              <div class="field"><label>Payee type</label><div class="input sel">Vendor <span class="caret">▾</span></div></div>
+              <div class="field"><label>Payee</label><div class="input sel">Skyline Travel Ltd <span class="badge green">bank verified</span></div></div>
+            </div>
+
+            <h4 style="margin:20px 0 8px;font-size:13px">Lines</h4>
+            <table class="table">
+              <thead><tr><th>Category</th><th>Description</th><th style="width:230px">CoA account</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Travel — Local transport</td>
+                  <td>Airport taxi · client meeting</td>
+                  <td><div class="input sel hl" style="padding:7px 10px"><span><b>5100</b> · Travel — Local transport</span><span class="caret">▾</span></div></td>
+                  <td class="num">4,500.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row" style="justify-content:flex-end;gap:24px;margin-top:12px;padding-right:10px">
+              <div class="muted small">Tax (0%) <b style="color:var(--ink)">KES 0.00</b></div>
+              <div>Total <b style="font-size:16px">KES 4,500.00</b></div>
+            </div>
+
+            <div style="margin-top:14px" class="note">
+              <b>Budget:</b> Travel — Local transport · <b>72% utilized</b>, KES 18,400 available this month.
+              <div class="bar" style="margin-top:8px;max-width:340px"><i class="amber" style="width:72%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+          <div class="card">
+            <div class="hd"><h3>Approval chain</h3><span class="sub right">matrix · &gt; KES 0</span></div>
+            <div class="bd">
+              <div class="chain">
+                <div class="step"><div class="ic done">✓</div><div class="ln"><div class="who">Requester · Arun George</div><div class="meta">Submitted today 09:14</div></div></div>
+                <div class="step-divider"></div>
+                <div class="step"><div class="ic done">✓</div><div class="ln"><div class="who">Tier 1 · Branch Manager</div><div class="meta">J. Mwangi — approved 09:31</div></div></div>
+                <div class="step-divider"></div>
+                <div class="step"><div class="ic now">2</div><div class="ln"><div class="who">Tier 2 · Finance Manager <span class="badge indigo">active</span></div><div class="meta">Awaiting · SLA 22h left</div></div></div>
+                <div class="step-divider"></div>
+                <div class="step"><div class="ic wait">✓</div><div class="ln"><div class="who muted">Post &amp; pay</div><div class="meta">From petty cash float</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Receipt</h3></div>
+            <div class="bd"><div class="receipt">🧾<br>taxi-receipt.jpg<br><span class="tiny">tap to view full size</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

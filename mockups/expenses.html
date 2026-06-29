@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Expense Report</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('expenses')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Expense Report</h1>
+      <div class="spacer"></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row" style="align-items:center">
+        <div>
+          <div class="row" style="align-items:center;gap:10px">
+            <h2 style="margin:0;font-size:20px">EXP-01198 · Client visit — Mombasa</h2>
+            <span class="badge blue"><span class="dotg" style="background:#2f72d6"></span> Submitted · Tier 1</span>
+          </div>
+          <div class="muted small" style="margin-top:3px">L. Kamau · 3 expenses · 22–24 Jun 2026</div>
+        </div>
+        <div class="right" style="display:flex;gap:8px">
+          <a class="btn ghost" href="#">Add expense 📷</a>
+          <a class="btn primary" href="#">Submit</a>
+        </div>
+      </div>
+
+      <div class="aibanner">
+        <div class="sp">✦</div>
+        <div class="small"><b>2 of 3 receipts auto-extracted.</b> Categories and amounts pre-filled; one low-confidence item flagged for review.</div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.7">
+          <div class="hd"><h3>Expenses</h3>
+            <span class="right small muted">Payment mode: <b style="color:var(--ink)">Paid by employee → reimburse</b></span></div>
+          <div class="bd">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Category</th><th>CoA</th><th>Description</th><th>Receipt</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>22 Jun</td><td>Travel — Airfare</td><td>5110</td><td>NBO→MBA return</td><td><span class="badge green">✓</span></td><td class="num">12,800.00</td></tr>
+                <tr><td>22 Jun</td><td>Travel — Hotel</td><td>5120</td><td>Serena · 2 nights</td><td><span class="badge green">✓</span></td><td class="num">8,400.00</td></tr>
+                <tr><td>23 Jun</td><td>Travel — Local transport</td><td>5100</td><td>Taxis</td><td><span class="badge amber">review</span></td><td class="num">1,200.00</td></tr>
+              </tbody>
+            </table>
+            <div class="row" style="justify-content:flex-end;margin-top:10px;padding-right:10px">Total <b style="font-size:16px;margin-left:10px">KES 22,400.00</b></div>
+            <div class="note" style="margin-top:14px">
+              Reimbursement to <b>L. Kamau</b> · KCB •••• 7781 <span class="badge green">verified</span> — required before payout.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Approval chain</h3></div>
+          <div class="bd">
+            <div class="chain">
+              <div class="step"><div class="ic done">✓</div><div class="ln"><div class="who">Requester · L. Kamau</div><div class="meta">Submitted today</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic now">1</div><div class="ln"><div class="who">Tier 1 · Branch Manager <span class="badge indigo">active</span></div><div class="meta">Awaiting · SLA 2d</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic wait">2</div><div class="ln"><div class="who muted">Tier 2 · Finance Manager</div><div class="meta">&gt; KES 20,000</div></div></div>
+              <div class="step-divider"></div>
+              <div class="step"><div class="ic wait">$</div><div class="ln"><div class="who muted">Reimburse</div><div class="meta">batch / payout</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Reports</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('reports')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Reports</h1>
+      <div class="spacer"></div>
+      <div class="switch">June 2026 <span class="caret">▾</span></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row">
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Report pack</h3></div>
+          <div class="bd" style="padding:6px 0">
+            <table class="table">
+              <tbody>
+                <tr style="background:#f7f8ff"><td><b>Petty Cash Register</b><div class="tiny muted">per float / period</div></td><td class="right"><a class="btn ghost sm" href="#">PDF</a> <a class="btn ghost sm" href="#">XLSX</a></td></tr>
+                <tr><td>Float Reconciliation Statement</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Expense Claim / Report</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Reimbursement Advice</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Budget Utilization</td><td class="right"><a class="btn ghost sm" href="#">PDF</a> <a class="btn ghost sm" href="#">XLSX</a></td></tr>
+                <tr><td>Approval Cycle / SLA</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Policy Exceptions</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Vendor Payout Register</td><td class="right"><a class="btn ghost sm" href="#">XLSX</a></td></tr>
+                <tr><td>Advance Outstanding &amp; Ageing</td><td class="right"><a class="btn ghost sm" href="#">PDF</a></td></tr>
+                <tr><td>Spend Analytics extract</td><td class="right"><a class="btn ghost sm" href="#">CSV</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1.5">
+          <div class="hd"><h3>Petty Cash Register — preview</h3><span class="sub right">Float NBO-01 · Jun 2026</span></div>
+          <div class="bd">
+            <div class="muted small" style="margin-bottom:10px">Acme Holdings · Nairobi HQ · printed by A. George · 29 Jun 2026 — matches movement ledger</div>
+            <table class="table">
+              <thead><tr><th>Date</th><th>Voucher</th><th>Payee</th><th>Category</th><th class="num">In</th><th class="num">Out</th><th class="num">Balance</th></tr></thead>
+              <tbody>
+                <tr><td>01 Jun</td><td>—</td><td>Opening balance</td><td class="muted">—</td><td class="num">—</td><td class="num">—</td><td class="num">320,000</td></tr>
+                <tr><td>04 Jun</td><td>TOPUP-0029</td><td>Bank → float</td><td class="muted">Replenish</td><td class="num">200,000</td><td class="num">—</td><td class="num">520,000</td></tr>
+                <tr><td>09 Jun</td><td>PCV-00041</td><td>City Cabs</td><td>Travel</td><td class="num">—</td><td class="num">3,200</td><td class="num">516,800</td></tr>
+                <tr><td>15 Jun</td><td>PCV-00047</td><td>Metro Stationers</td><td>Office Supplies</td><td class="num">—</td><td class="num">6,800</td><td class="num">510,000</td></tr>
+                <tr><td>27 Jun</td><td>PCV-00051</td><td>Skyline Travel</td><td>Travel</td><td class="num">—</td><td class="num">38,200</td><td class="num">471,800</td></tr>
+                <tr><td>29 Jun</td><td>PCV-00059</td><td>Skyline Travel</td><td>Travel</td><td class="num">—</td><td class="num">4,500</td><td class="num">467,300</td></tr>
+              </tbody>
+            </table>
+            <div class="row" style="justify-content:space-between;margin-top:12px;padding:0 10px">
+              <span class="muted small">Closing balance (book)</span>
+              <b style="font-size:16px">KES 467,300.00</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

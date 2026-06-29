@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Assistant</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('assistant')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Assistant <span class="badge indigo" style="vertical-align:middle">prompt mode</span></h1>
+      <div class="spacer"></div>
+      <div class="switch"><span class="dot"></span>Acme Holdings <span class="caret">▾</span></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+      <div class="chatwrap">
+
+        <div class="chat">
+          <div class="stream">
+
+            <div class="msg u"><div class="av">AG</div>
+              <div class="bubble">What's available in the Nairobi petty cash float?</div></div>
+
+            <div class="msg a"><div class="av">S</div>
+              <div>
+                <div class="toolcall">↳ called get_float_balance(float: NBO-01)</div>
+                <div class="bubble">Float <b>NBO-01 · Nairobi HQ</b> currently has a book balance of <b>KES 320,000</b> and <b>KES 41,600 available</b> after 7 pending vouchers. It's below the top-up threshold (KES 50,000), so a replenishment is suggested.
+                <div class="tiny faint" style="margin-top:7px">Source: Float NBO-01 · ledger as of today 09:14</div></div>
+              </div></div>
+
+            <div class="msg u"><div class="av">AG</div>
+              <div class="bubble">Create a petty cash voucher for 4,500 taxi to the airport for the client meeting — vendor Skyline Travel.</div></div>
+
+            <div class="msg a"><div class="av">S</div>
+              <div>
+                <div class="toolcall">↳ called create_voucher(...) — draft only</div>
+                <div class="bubble">I've drafted this voucher. It hasn't been submitted yet — review and confirm.
+                  <div class="draftcard">
+                    <div class="t">🧾 PCV/HQ-NBO/2026/00059 · <span class="badge gray">Draft</span></div>
+                    <div class="kv">
+                      <span class="k">Float</span><span>NBO-01 · Nairobi HQ</span>
+                      <span class="k">Payee</span><span>Skyline Travel Ltd <span class="badge green">bank verified</span></span>
+                      <span class="k">Category</span><span>Travel — Local transport</span>
+                      <span class="k">CoA account</span><span><b>5100 · Travel — Local transport</b> (default)</span>
+                      <span class="k">Amount</span><span><b>KES 4,500.00</b></span>
+                      <span class="k">Receipt</span><span>taxi-receipt.jpg <span class="badge green">attached</span></span>
+                    </div>
+                  </div>
+                  <div class="gate">
+                    <span class="badge amber">confirm</span>
+                    <span class="small">Submitting routes this to <b>Branch Manager → Finance Manager</b> per the approval matrix. Within budget (Travel 72%).</span>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:10px">
+                    <a class="btn primary sm" href="#">Confirm &amp; submit</a>
+                    <a class="btn ghost sm" href="#">Edit draft</a>
+                    <a class="btn ghost sm" href="#">Discard</a>
+                  </div>
+                </div>
+              </div></div>
+
+          </div>
+          <div class="composer">
+            <div class="box">Ask anything, or say what you want to do…</div>
+            <a class="btn primary" href="#">Send</a>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="aside-card">
+            <h4>Session</h4>
+            <div class="kvlist">
+              <div class="r"><span class="k">Acting as</span><span class="b">Arun George</span></div>
+              <div class="r"><span class="k">Role</span><span>Finance Manager</span></div>
+              <div class="r"><span class="k">Company</span><span>Acme Holdings</span></div>
+              <div class="r"><span class="k">Branch</span><span>Nairobi HQ</span></div>
+              <div class="r"><span class="k">Model</span><span>Claude Opus 4.8</span></div>
+            </div>
+          </div>
+          <div class="aside-card">
+            <h4>Guardrails</h4>
+            <div class="flaglist">
+              <div class="flag"><div class="fi ok">✓</div><div class="small">Acts under <b>your</b> permissions (RLS-scoped)</div></div>
+              <div class="flag"><div class="fi ok">✓</div><div class="small"><b>Confirms</b> before any change (maker–checker)</div></div>
+              <div class="flag"><div class="fi ok">✓</div><div class="small">Figures cited from records — never invented</div></div>
+              <div class="flag"><div class="fi ok">✓</div><div class="small">Cannot approve its own request (SoD)</div></div>
+            </div>
+          </div>
+          <div class="aside-card">
+            <h4>Try asking</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="chip">"Show what's awaiting my approval"</div>
+              <div class="chip">"How much Travel budget is left?"</div>
+              <div class="chip">"Why was PCV-00051 rejected?"</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

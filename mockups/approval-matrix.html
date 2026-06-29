@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Approval Matrix</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('matrices')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Approval Matrix</h1>
+      <div class="spacer"></div>
+      <a class="btn ghost sm" href="#">Test resolution</a>
+      <a class="btn primary sm" href="#">Save</a>
+      <div class="ava-top" style="margin-left:6px">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row" style="align-items:center">
+        <div>
+          <h2 style="margin:0;font-size:20px">Petty Cash Voucher — Nairobi HQ</h2>
+          <div class="muted small" style="margin-top:3px">Active · v3 · effective from 01 Jun 2026 · priority 20</div>
+        </div>
+        <div class="right"><span class="badge green">Active</span></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Match dimensions</h3><span class="sub">most specific matrix wins</span></div>
+        <div class="bd">
+          <div class="dimrow">
+            <span class="chip k">Company</span><span class="chip">Acme Holdings</span>
+            <span class="chip k">Branch ∈</span><span class="chip">Nairobi HQ</span>
+            <span class="chip k">Expense type ∈</span><span class="chip">any</span>
+            <span class="chip k">Category ∈</span><span class="chip">any</span>
+            <span class="chip k">Document</span><span class="chip">Petty Cash Voucher</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.6">
+          <div class="hd"><h3>Tiers by amount band</h3><span class="sub">company currency · KES</span></div>
+          <div class="bd">
+            <div class="tier"><div class="n">1</div><div style="flex:1"><div class="band">≤ KES 5,000</div><div class="who">Tier 1 — <b>Branch Manager</b> · single approval</div></div><span class="badge gray">SLA 24h</span></div>
+            <div class="tier"><div class="n">2</div><div style="flex:1"><div class="band">KES 5,001 – 50,000</div><div class="who">Tier 1 Branch Manager → Tier 2 <b>Finance Manager</b> · single each</div></div><span class="badge gray">SLA 24h</span></div>
+            <div class="tier"><div class="n">3</div><div style="flex:1"><div class="band">&gt; KES 50,000</div><div class="who">+ Tier 3 <b>CFO</b> · single · plus budget re-check at final approval</div></div><span class="badge gray">SLA 48h</span></div>
+            <a class="linkrow" href="#" style="margin-top:6px">+ Add amount band</a>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Engine options</h3></div>
+          <div class="bd">
+            <div class="kvlist">
+              <div class="r"><span class="k">Request for Information (RFI)</span><span class="badge green">On · pauses SLA</span></div>
+              <div class="r"><span class="k">Active-approver delegation</span><span class="badge green">Allowed</span></div>
+              <div class="r"><span class="k">Standing delegation</span><span class="badge green">Allowed</span></div>
+              <div class="r"><span class="k">Live add / remove approvers</span><span class="badge green">Admin · audited</span></div>
+              <div class="r"><span class="k">Self-approval</span><span class="badge red">Blocked · escalate</span></div>
+              <div class="r"><span class="k">SLA escalation</span><span>50% remind · 100% escalate</span></div>
+              <div class="r"><span class="k">On amount change</span><span>Re-resolve band</span></div>
+              <div class="r"><span class="k">On reject &amp; resubmit</span><span>Restart</span></div>
+              <div class="r"><span class="k">High-value cosign</span><span>&gt; KES 100,000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">Roles resolve to users in the document's context at submit — e.g. <b>Branch Manager</b> = the voucher branch's manager. An unresolvable role raises a blocking error (never silently skipped). Every action is written to the immutable amendment log.</div>
+
+    </div>
+  </div>
+</div>
+</body></html>

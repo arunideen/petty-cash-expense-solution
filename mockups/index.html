@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · UI Mockups</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:#0f1426}
+  .wrap{max-width:1180px;margin:0 auto;padding:46px 24px 60px}
+  .head h1{color:#fff;font-size:26px;margin:0 0 6px}
+  .head p{color:#aab1c6;margin:0;max-width:760px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+  .shot{background:#171d33;border:1px solid #232c4a;border-radius:14px;overflow:hidden;text-decoration:none;display:block}
+  .shot img{width:100%;display:block;border-bottom:1px solid #232c4a;background:#fff}
+  .shot .cap{padding:13px 16px}
+  .shot .cap b{color:#fff;font-size:14.5px}
+  .shot .cap span{color:#9aa1bd;font-size:12.5px;display:block;margin-top:2px}
+  .pill{display:inline-block;background:#262f52;color:#c7cdec;border-radius:20px;font-size:11px;font-weight:700;padding:2px 9px;margin-bottom:14px}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="head">
+    <span class="pill">UI mockups · static preview</span>
+    <h1>Small Payments Management — page previews</h1>
+    <p>High-fidelity mockups of the key screens (not a running build). Open any <code style="color:#cdd3ee">.html</code> file in a browser for the live layout, or view the rendered PNGs below. Reflects the locked design: petty cash · expense · payouts, dynamic approval engine, AI assistant, Chart-of-Accounts + Vendor masters.</p>
+  </div>
+  <div class="gallery">
+    <a class="shot" href="login.html"><img src="png/login.png" alt="Sign in"><div class="cap"><b>Sign in</b><span>Supabase Auth — email / OAuth / magic-link, MFA, multi-company workspace</span></div></a>
+    <a class="shot" href="assistant.html"><img src="png/assistant.png" alt="Assistant"><div class="cap"><b>AI Assistant — "prompt mode"</b><span>Conversational create/submit with confirmation gate, cited figures, SoD guardrails</span></div></a>
+    <a class="shot" href="dashboard.html"><img src="png/dashboard.png" alt="Dashboard"><div class="cap"><b>Management Dashboard</b><span>KPIs, spend trend, budget vs actual, approvals ageing, float health</span></div></a>
+    <a class="shot" href="my-wallet.html"><img src="png/my-wallet.png" alt="My Wallet"><div class="cap"><b>My Wallet</b><span>My requests, awaiting-my-action queue, my float, quick actions</span></div></a>
+    <a class="shot" href="voucher.html"><img src="png/voucher.png" alt="Voucher"><div class="cap"><b>Petty Cash Voucher</b><span>AI receipt pre-fill, CoA account dropdown, approval chain</span></div></a>
+    <a class="shot" href="expenses.html"><img src="png/expenses.png" alt="Expenses"><div class="cap"><b>Expense Report</b><span>Receipts auto-extracted, reimburse mode, verified bank, approval chain</span></div></a>
+    <a class="shot" href="approve.html"><img src="png/approve.png" alt="Approve"><div class="cap"><b>Approve + AI Copilot</b><span>Over-budget badge, duplicate flag, recommendation, RFI/delegate</span></div></a>
+    <a class="shot" href="approval-matrix.html"><img src="png/approval-matrix.png" alt="Approval Matrix"><div class="cap"><b>Approval Matrix config</b><span>Dimensions, amount bands → tiers, RFI / delegation / SLA / cosign options</span></div></a>
+    <a class="shot" href="payouts.html"><img src="png/payouts.png" alt="Payouts"><div class="cap"><b>Payouts</b><span>SoD release (releaser ≠ approver), idempotency, signed webhook → UTR, register</span></div></a>
+    <a class="shot" href="budget.html"><img src="png/budget.png" alt="Budgets"><div class="cap"><b>Budgets</b><span>Reservation ledger, utilization with RAG, off / warn / block enforcement</span></div></a>
+    <a class="shot" href="reconciliation.html"><img src="png/reconciliation.png" alt="Reconciliation"><div class="cap"><b>Float Reconciliation</b><span>Denomination count vs book balance, variance under a stricter matrix</span></div></a>
+    <a class="shot" href="vendor-master.html"><img src="png/vendor-master.png" alt="Vendors"><div class="cap"><b>Vendor Master</b><span>Vendors with bank accounts; every payee needs a verified account</span></div></a>
+    <a class="shot" href="chart-of-accounts.html"><img src="png/chart-of-accounts.png" alt="Chart of Accounts"><div class="cap"><b>Chart of Accounts</b><span>Coding reference synced from ERP; selected at accounting + exported</span></div></a>
+    <a class="shot" href="reports.html"><img src="png/reports.png" alt="Reports"><div class="cap"><b>Reports</b><span>Operational report pack + Petty Cash Register preview (matches the ledger)</span></div></a>
+  </div>
+</div>
+</body></html>

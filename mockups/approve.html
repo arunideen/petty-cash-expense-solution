@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Approve</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('approvals')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Approvals</h1>
+      <div class="spacer"></div>
+      <span class="badge gray">5 awaiting you</span>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="row" style="align-items:center">
+        <div>
+          <div class="row" style="align-items:center;gap:10px">
+            <h2 style="margin:0;font-size:20px">PCV/HQ-NBO/2026/00058</h2>
+            <span class="badge red">Over budget</span>
+            <span class="badge amber">Possible duplicate</span>
+          </div>
+          <div class="muted small" style="margin-top:3px">Repairs &amp; Maintenance · requested by F. Otieno · Tier 2 of 2 — your action</div>
+        </div>
+        <div class="right muted small">2 of 5</div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.5">
+          <div class="hd"><h3>Request summary</h3></div>
+          <div class="bd">
+            <div class="form">
+              <div class="field"><label>Payee</label><div class="input">Rapid Repairs Co <span class="badge green">bank verified</span></div></div>
+              <div class="field"><label>Branch / Float</label><div class="input">Mombasa · MBA-02</div></div>
+              <div class="field"><label>Category</label><div class="input">Repairs &amp; Maintenance</div></div>
+              <div class="field"><label>CoA account</label><div class="input"><b>5400</b> · Repairs &amp; Maintenance</div></div>
+            </div>
+            <table class="table" style="margin-top:16px">
+              <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Generator servicing — labour</td><td class="num">38,200.00</td></tr>
+                <tr><td>Parts &amp; consumables</td><td class="num">12,000.00</td></tr>
+              </tbody>
+            </table>
+            <div class="row" style="justify-content:flex-end;margin-top:10px;padding-right:10px">Total <b style="font-size:16px;margin-left:10px">KES 50,200.00</b></div>
+
+            <div class="note" style="border-left-color:var(--red);margin-top:14px">
+              <b>Budget — Repairs &amp; Maintenance:</b> <span class="badge red">104% · over by KES 3,200</span>
+              <div class="bar" style="margin-top:8px;max-width:360px"><i class="red" style="width:100%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1">
+          <div class="hd"><div class="sp" style="width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#6d66ff,#4840c4);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">✦</div><h3>AI approver copilot</h3></div>
+          <div class="bd">
+            <div class="flaglist">
+              <div class="flag"><div class="fi bad">!</div><div><b>Over budget</b><div class="muted small">Approving pushes Repairs &amp; Maintenance to 104% (KES 3,200 over the monthly budget).</div></div></div>
+              <div class="flag"><div class="fi warn">⊘</div><div><b>Possible duplicate</b><div class="muted small">Similar to <b>PCV-00051</b> — same vendor &amp; amount, 2 days ago. <a class="linkrow" style="display:inline" href="#">Compare</a></div></div></div>
+              <div class="flag"><div class="fi ok">✓</div><div><b>Receipt attached</b><div class="muted small">Invoice + service report present.</div></div></div>
+              <div class="flag"><div class="fi ok">✓</div><div><b>Within per-claim limit</b><div class="muted small">Limit KES 75,000 for this grade.</div></div></div>
+            </div>
+            <div class="reco">
+              <b>Recommendation — review before approving.</b> Two flags: it is over budget and resembles a recent voucher. Confirm the earlier voucher isn't the same job before approving, or request a budget transfer.
+              <div class="tiny faint" style="margin-top:6px">Grounded in: budget line MBA · PCV-00051 · category limit. Confidence: high.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="bd" style="display:flex;gap:10px;align-items:center">
+          <a class="btn primary" href="#">✓ Approve</a>
+          <a class="btn danger" href="#">Reject</a>
+          <a class="btn ghost" href="#">Request info</a>
+          <a class="btn ghost" href="#">Delegate</a>
+          <span class="right muted small">Acting as Finance Manager · you are Tier 2 (final). Requester ≠ approver enforced.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

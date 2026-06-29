@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Vendors</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('vendors')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Vendors</h1>
+      <div class="spacer"></div>
+      <div class="search">Search vendors…</div>
+      <a class="btn ghost sm" href="#">Import</a>
+      <a class="btn primary sm" href="#">+ New vendor</a>
+      <div class="ava-top" style="margin-left:6px">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="note"><b>Payee rule:</b> every payment receiver (vendor or employee) must have at least one <b>verified bank account</b> before a payout or reimbursement can be released.</div>
+
+      <div class="row">
+        <div class="card" style="flex:1.2">
+          <div class="hd"><h3>Vendor master</h3><span class="right muted small">38 vendors</span></div>
+          <div class="bd" style="padding:6px 0">
+            <table class="table">
+              <thead><tr><th>Code</th><th>Vendor</th><th>Tax ID</th><th>Bank</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr style="background:#f7f8ff"><td>V-1042</td><td><b>Skyline Travel Ltd</b></td><td>P051…883J</td><td><span class="badge green">verified</span></td><td><span class="badge green">Active</span></td></tr>
+                <tr><td>V-1039</td><td>Rapid Repairs Co</td><td>P051…120K</td><td><span class="badge green">verified</span></td><td><span class="badge green">Active</span></td></tr>
+                <tr><td>V-1051</td><td>Acme Office Supplies</td><td>P052…774M</td><td><span class="badge amber">pending</span></td><td><span class="badge green">Active</span></td></tr>
+                <tr><td>V-1058</td><td>Coastline Caterers</td><td>P053…219A</td><td><span class="badge red">none</span></td><td><span class="badge gray">Draft</span></td></tr>
+                <tr><td>V-1060</td><td>Metro Stationers</td><td>P053…905B</td><td><span class="badge green">verified</span></td><td><span class="badge green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1.4">
+          <div class="hd"><h3>Skyline Travel Ltd</h3><span class="badge green">bank verified</span><span class="right muted small">V-1042</span></div>
+          <div class="bd">
+            <div class="form">
+              <div class="field"><label>Legal name</label><div class="input">Skyline Travel Limited</div></div>
+              <div class="field"><label>Tax ID (PAN/KRA)</label><div class="input">P051234883J</div></div>
+              <div class="field"><label>Contact</label><div class="input">accounts@skyline.co.ke</div></div>
+              <div class="field"><label>Default CoA</label><div class="input">5100 · Travel</div></div>
+            </div>
+
+            <div class="row" style="align-items:center;margin:20px 0 8px">
+              <h4 style="margin:0;font-size:13px">Bank accounts</h4>
+              <a class="btn ghost sm right" href="#">+ Add bank account</a>
+            </div>
+            <table class="table">
+              <thead><tr><th>Holder</th><th>Account</th><th>Bank / IFSC</th><th>UPI VPA</th><th></th><th>Verified</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Skyline Travel Ltd</td>
+                  <td>•••• 4471</td>
+                  <td>HDFC · HDFC0001234</td>
+                  <td>skyline@hdfcbank</td>
+                  <td><span class="badge indigo">primary</span></td>
+                  <td><span class="badge green">✓ penny-drop</span></td>
+                </tr>
+                <tr>
+                  <td>Skyline Travel Ltd</td>
+                  <td>•••• 9920</td>
+                  <td>KCB · KCBL00045</td>
+                  <td>—</td>
+                  <td></td>
+                  <td><span class="badge amber">pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="note" style="margin-top:14px">Provider beneficiary cached: <span class="code">contact_id: cont_J9…</span> · <span class="code">fund_account_id: fa_K2…</span> — reused on payouts to avoid re-keying.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

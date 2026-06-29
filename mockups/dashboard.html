@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Management Dashboard</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('dashboard')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Management Dashboard</h1>
+      <div class="spacer"></div>
+      <div class="switch"><span class="dot"></span>Acme Holdings <span class="caret">▾</span></div>
+      <div class="switch">Nairobi HQ <span class="caret">▾</span></div>
+      <div class="search">Search vouchers, vendors…</div>
+      <div class="ava-top">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="chips">
+        <span class="chip k">Period</span><span class="chip">This Month ▾</span>
+        <span class="chip k">Branch</span><span class="chip">All branches ▾</span>
+        <span class="chip k">Category</span><span class="chip">All ▾</span>
+        <span class="right"></span>
+        <a class="btn ghost sm" href="#">Export</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Total spend · MTD</div><div class="val">KES 1,842,300</div><div class="delta up">▲ 12.4% vs last month</div></div>
+        <div class="kpi"><div class="lab">Budget consumed</div><div class="val">68%</div><div class="delta up">On track</div></div>
+        <div class="kpi"><div class="lab">Open requests</div><div class="val">14</div><div class="delta">KES 392,400 in flight</div></div>
+        <div class="kpi"><div class="lab">Avg approval cycle</div><div class="val">1.8 days</div><div class="delta up">▼ 0.6d vs last month</div></div>
+        <div class="kpi"><div class="lab">Floats outstanding</div><div class="val">KES 920,000</div><div class="delta">6 active floats</div></div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1.4">
+          <div class="hd"><h3>Spend trend</h3><span class="sub">monthly, KES</span>
+            <span class="right legend"><span><i style="background:#5b54e6"></i>2026</span></span></div>
+          <div class="bd">
+            <div class="barchart">
+              <div class="col"><div class="stk" style="height:46%"></div><div class="xl">Jan</div></div>
+              <div class="col"><div class="stk" style="height:60%"></div><div class="xl">Feb</div></div>
+              <div class="col"><div class="stk" style="height:48%"></div><div class="xl">Mar</div></div>
+              <div class="col"><div class="stk" style="height:72%"></div><div class="xl">Apr</div></div>
+              <div class="col"><div class="stk" style="height:64%"></div><div class="xl">May</div></div>
+              <div class="col"><div class="stk" style="height:88%"></div><div class="xl">Jun</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Budget vs actual</h3><span class="sub">by category</span></div>
+          <div class="bd" style="display:flex;flex-direction:column;gap:14px">
+            <div><div class="row small" style="justify-content:space-between"><b>Travel</b><span class="muted">72% · KES 18,400 left</span></div><div class="bar" style="margin-top:6px"><i class="amber" style="width:72%"></i></div></div>
+            <div><div class="row small" style="justify-content:space-between"><b>Office Supplies</b><span class="muted">41%</span></div><div class="bar" style="margin-top:6px"><i class="green" style="width:41%"></i></div></div>
+            <div><div class="row small" style="justify-content:space-between"><b>Staff Welfare</b><span class="muted">58%</span></div><div class="bar" style="margin-top:6px"><i class="green" style="width:58%"></i></div></div>
+            <div><div class="row small" style="justify-content:space-between"><b>Repairs &amp; Maint.</b><span class="badge red">104% over</span></div><div class="bar" style="margin-top:6px"><i class="red" style="width:100%"></i></div></div>
+            <div><div class="row small" style="justify-content:space-between"><b>Utilities</b><span class="muted">33%</span></div><div class="bar" style="margin-top:6px"><i class="green" style="width:33%"></i></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Pending approvals · ageing</h3></div>
+          <div class="bd">
+            <table class="table">
+              <tr><td>0–2 days</td><td class="num">9</td><td class="num muted">KES 184,000</td><td><div class="bar"><i class="green" style="width:45%"></i></div></td></tr>
+              <tr><td>3–5 days</td><td class="num">3</td><td class="num muted">KES 96,400</td><td><div class="bar"><i class="amber" style="width:25%"></i></div></td></tr>
+              <tr><td>&gt; 5 days <span class="badge red">SLA breach</span></td><td class="num">2</td><td class="num muted">KES 112,000</td><td><div class="bar"><i class="red" style="width:18%"></i></div></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="flex:1">
+          <div class="hd"><h3>Float health</h3></div>
+          <div class="bd">
+            <table class="table">
+              <thead><tr><th>Float</th><th>Custodian</th><th class="num">Available</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>NBO-01</td><td>J. Mwangi</td><td class="num">KES 41,600</td><td><span class="badge amber">Top-up due</span></td></tr>
+                <tr><td>MBA-02</td><td>F. Otieno</td><td class="num">KES 128,900</td><td><span class="badge green">Healthy</span></td></tr>
+                <tr><td>KSM-03</td><td>A. Wanjiru</td><td class="num">KES 6,200</td><td><span class="badge red">Low</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="flex:.9">
+          <div class="hd"><h3>Exceptions</h3></div>
+          <div class="bd" style="display:flex;flex-direction:column;gap:12px">
+            <div class="flag"><div class="fi warn">!</div><div><b>3 over-budget approvals</b><div class="muted small">granted this month — review</div></div></div>
+            <div class="flag"><div class="fi bad">⊘</div><div><b>2 possible duplicates</b><div class="muted small">flagged by AI</div></div></div>
+            <div class="flag"><div class="fi ok">✓</div><div><b>0 missing-receipt waivers</b><div class="muted small">all within policy</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>

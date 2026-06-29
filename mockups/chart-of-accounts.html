@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>SPM · Chart of Accounts</title>
+<link rel="stylesheet" href="styles.css"><script src="shell.js"></script>
+</head><body>
+<div class="app">
+  <aside id="side" class="sidebar"></aside>
+  <script>mountSidebar('coa')</script>
+  <div class="main">
+    <div class="topbar">
+      <h1>Chart of Accounts</h1>
+      <div class="spacer"></div>
+      <span class="badge green"><span class="dotg" style="background:#1ea672"></span> Synced from QuickBooks · today 08:00</span>
+      <a class="btn ghost sm" href="#">Import from ERP</a>
+      <a class="btn primary sm" href="#">Sync now</a>
+      <div class="ava-top" style="margin-left:6px">AG</div>
+    </div>
+    <div class="content">
+
+      <div class="note"><b>Coding reference only — not a general ledger.</b> Accounts are imported from the company's accounting system and selected when a payment is accounted; the chosen code is attached to each movement-ledger row and to the journal export.</div>
+
+      <div class="chips">
+        <span class="chip">All accounts ▾</span>
+        <span class="chip k">Type</span><span class="chip">Expense ▾</span>
+        <span class="chip k">Company</span><span class="chip">Acme Holdings ▾</span>
+        <span class="right muted small">42 accounts · 38 selectable</span>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3>Accounts</h3></div>
+        <div class="bd" style="padding:6px 0">
+          <table class="table">
+            <thead><tr><th>Code</th><th>Account name</th><th>Type</th><th>ERP ref</th><th>Default for</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>5100</b></td><td>Travel — Local transport</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5100</td><td>Travel ▸ Local transport</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5110</b></td><td>Travel — Airfare</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5110</td><td>Travel ▸ Airfare</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5120</b></td><td>Travel — Hotel &amp; lodging</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5120</td><td>Travel ▸ Hotel</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5200</b></td><td>Office supplies</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5200</td><td>Office Supplies</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5300</b></td><td>Staff welfare</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5300</td><td>Staff Welfare</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5400</b></td><td>Repairs &amp; maintenance</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5400</td><td>Repairs &amp; Maint.</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>5500</b></td><td>Utilities</td><td><span class="badge gray">Expense</span></td><td class="muted">QB:5500</td><td>Utilities</td><td><span class="badge green">Selectable</span></td></tr>
+              <tr><td><b>1010</b></td><td>Petty cash — Nairobi (NBO-01)</td><td><span class="badge blue">Asset · Cash</span></td><td class="muted">QB:1010</td><td>Float NBO-01</td><td><span class="badge gray">System</span></td></tr>
+              <tr><td><b>2100</b></td><td>Vendor payable — clearing</td><td><span class="badge amber">Liability</span></td><td class="muted">QB:2100</td><td>Payouts clearing</td><td><span class="badge gray">System</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body></html>
