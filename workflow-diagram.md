@@ -20,7 +20,7 @@ graph TB
 
   subgraph SB["Supabase (self-hosted, on-prem)"]
     AUTH["Auth — JWT + claims<br/>(role, company, branches)"]
-    DB[("Postgres + RLS<br/>domain + movement ledger")]
+    DB[("Postgres + RLS<br/>domain + CoA/vendor masters + movement ledger")]
     STORE["Storage — receipts/attachments"]
     RT["Realtime — queues / status"]
   end
@@ -79,10 +79,12 @@ graph TB
 flowchart TD
   subgraph CFG["1 — Configure (Admin)"]
     A1["Branches"]
-    A2["Types & Categories<br/>(+ budget flags, export account codes)"]
+    A2["Types & Categories<br/>(+ budget flags, default CoA account)"]
     A3["Policies"]
     A4["Approval matrices"]
     A5["Budgets"]
+    A6["Chart of Accounts<br/>(imported from ERP)"]
+    A7["Vendors + bank accounts"]
   end
 
   subgraph CAP["2 — Capture"]
@@ -108,7 +110,7 @@ flowchart TD
   AI2{{"AI: approver copilot<br/>(risk flags + recommendation)"}} -.assists.-> H
 
   H -- "approved" --> I["Reserve budget"]
-  I --> J["Post to movement ledger"]
+  I --> J["Account & post — select CoA account<br/>(default from category) → movement ledger"]
   J --> K{"Payment mode"}
   K -- "petty cash" --> K1["Reduce float balance"]
   K -- "reimburse" --> K2["Reimbursement batch"]
@@ -118,7 +120,7 @@ flowchart TD
   K3 --> L
   H -- "rejected" --> X2["Rejected + reason + notify"]
   L --> M[("Dashboards & reports")]
-  L --> N["Journal export → external accounting"]
+  L --> N["Journal export → external accounting<br/>(carries CoA account code)"]
 ```
 
 ---
@@ -191,7 +193,7 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     A["Approved & posted document"] --> REL{"Release payout<br/>(SoD: releaser ≠ approver)"}
-    REL -- "release" --> KYC{"Beneficiary verified?<br/>(PAN / penny-drop / VPA)"}
+    REL -- "release" --> KYC{"Verified bank account?<br/>(vendor/employee master, penny-drop)"}
     KYC -- "no" --> BLK["Blocked: verify first"]
     KYC -- "yes" --> PO["Create payout<br/>(idempotency key)"]
     PO --> PROC["queued / processing"]

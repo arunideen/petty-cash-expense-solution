@@ -36,7 +36,7 @@ Requirements traceability: this SOW delivers the functional (FR-*), AI (AI-*), a
 ## 3. Scope of work
 
 ### 3.1 In scope
-- Masters & security with RLS record rules (FR-MAS).
+- Masters & security with RLS record rules, including **Chart of Accounts** and **Vendor masters with bank accounts** (FR-MAS).
 - Dynamic approval engine (FR-WF).
 - Petty cash: floats, vouchers, top-ups, reconciliation (FR-PC).
 - Expense & reimbursement incl. advances (FR-EX).
@@ -73,19 +73,19 @@ Requirements traceability: this SOW delivers the functional (FR-*), AI (AI-*), a
 
 | Phase | Deliverables | Acceptance criteria | Effort |
 |---|---|---|---|
-| **M0 — Foundation** | Supabase (Auth/Postgres/RLS/Storage/Realtime) provisioned; FastAPI + Next.js skeleton; CI + Docker Compose; masters (companies/branches/types/categories/policies/users) with RLS; movement-ledger primitive; **AI service + chat UI with 2–3 read-only tools**. | A user signs in (Supabase), sees only their company/branch data (RLS verified by test), and asks the chat "what's my float balance / pending approvals" returning correct, RLS-scoped data. | 2 pw |
+| **M0 — Foundation** | Supabase (Auth/Postgres/RLS/Storage/Realtime) provisioned; FastAPI + Next.js skeleton; CI + Docker Compose; masters (companies/branches/types/categories/**chart of accounts incl. ERP import**/**vendors + bank accounts**/policies/users) with RLS; movement-ledger primitive; **AI service + chat UI with 2–3 read-only tools**. | A user signs in (Supabase), sees only their company/branch data (RLS verified by test), and asks the chat "what's my float balance / pending approvals" returning correct, RLS-scoped data; a CoA and a vendor-with-bank-account can be created/imported. | 2.5 pw |
 | **M1 — Approval engine** | Matrix + lines; resolution algorithm; sequential tiers (single/all/quorum); RFI; standing + active-approver delegation; live add/remove; SLA escalation cron; immutable amendment log; unit + table-driven tests. | Given seeded matrices, a submitted test document resolves the correct chain; RFI pauses SLA; delegation and add/remove behave per FR-WF with full audit; unresolvable role raises a blocking error. | 3 pw |
 | **M2 — Petty cash** | Float, disbursement voucher, top-up/replenishment, reconciliation; wired to approvals + ledger; receipt-threshold enforcement. | Voucher lifecycle draft→paid posts correct ledger movements and float balance; reconciliation variance routes to stricter matrix; register matches ledger. | 2 pw |
 | **M3 — Expense & reimbursement** | Expense/report, cash advances + settlement ledger, reimbursement batches. | Expense report runs matrix; advance settles against later claim; reimbursement batch marks items paid and notifies. | 2 pw |
 | **M4 — Budget control** | Budgets, reservation ledger, utilization compute, off/warn/block enforcement, approver badges. | Reservation created at approval, consumed at posting, released on cancel; block prevents over-budget submit; warn flags + shows bar; concurrent-approval race test passes. | 1.5 pw |
-| **M5 — Accounting export** | Movement-ledger reporting; **journal export + adapter** (≥1 concrete target) with category→account-code mapping; reconciliation report. | Posted transactions export in the agreed format; mapping correct; exported-vs-posted reconciliation balances; re-export of a correction works. | 1.5 pw |
-| **M6 — Vendor payouts** | Provider abstraction (RazorpayX) + 1 rail set; payout lifecycle; signed webhooks + dedupe; idempotency; KYC/penny-drop; payout register; status-poll fallback. | In provider test mode: approved doc → released by a Releaser ≠ approver → payout created with idempotency key → signed webhook reconciles and marks paid → register + export updated; duplicate webhook ignored. | 2.5 pw |
+| **M5 — Accounting export** | Movement-ledger reporting; **CoA-account selection per line at accounting** (defaulted from category); **journal export + adapter** (≥1 concrete target) carrying the selected account code; reconciliation report. | Posted transactions export in the agreed format carrying the correct **CoA account code** (mandatory before export); account defaults from category and is user-confirmable; exported-vs-posted reconciliation balances; re-export of a correction works. | 2 pw |
+| **M6 — Vendor payouts** | Provider abstraction (RazorpayX) + 1 rail set; **beneficiary from vendor/employee master with verified bank account**; payout lifecycle; signed webhooks + dedupe; idempotency; KYC/penny-drop; payout register; status-poll fallback. | In provider test mode: approved doc → released by a Releaser ≠ approver → payout to a **verified bank account** created with idempotency key → signed webhook reconciles and marks paid → register + export updated; duplicate webhook ignored; **release is blocked when the payee has no verified bank account**. | 2.5 pw |
 | **M7 — AI capture & write-actions** | Receipt OCR + extraction (vision + structured outputs); auto-categorization; confirmation-gated write tools (create/submit/approve/payout) with SoD + AI-action audit. | Receipt photo pre-fills a voucher with correct fields/category (human confirms); chat creates+submits a voucher only after explicit confirmation; AI cannot approve its own doc; every AI action is in the audit log. | 2 pw |
 | **M8 — AI copilots & insight** | Approver copilot; duplicate/anomaly flags; budget forecasting + narrative summaries; (optional) audit copilot. | Approver screen shows accurate risk flags + recommendation; duplicate detection catches a seeded near-duplicate; forecast + summary generated for the dashboard. | 2.5 pw |
 | **M9 — Dashboards, reports, hardening, UAT** | Management + My Wallet dashboards (realtime); operational report pack (PDF/XLSX); performance + security pass; backup/restore drill; UAT support; go-live. | Dashboards/reports match ledger; performance targets (NFR-4) met; backup restored in a drill; UAT scripts per role signed off. | 2 pw |
-| | | **Total core build** | **~21 pw** |
+| | | **Total core build** | **~22 pw** |
 
-**Indicative calendar:** ~18–22 weeks with the 3-person team and reasonable phase overlap. A precise schedule is fixed at kickoff once the open decisions (§9) and provider/accounting targets are confirmed.
+**Indicative calendar:** ~19–23 weeks with the 3-person team and reasonable phase overlap. A precise schedule is fixed at kickoff once the open decisions (§9) and provider/accounting targets are confirmed.
 
 ---
 
@@ -128,6 +128,8 @@ Requirements traceability: this SOW delivers the functional (FR-*), AI (AI-*), a
 
 - **OPEN DECISION — Supabase hosting:** self-hosted (recommended; keeps the data plane on-prem) vs Supabase Cloud. Build proceeds on the recommended self-hosted assumption unless the client directs otherwise; choice affects DevOps effort in M0/M9.
 - One accounting-export target is in scope at go-live; additional targets are change requests.
+- Client provides the **Chart of Accounts** (account list/codes) from the accounting system for import, plus the category→account default-mapping rules.
+- Payees' **bank-account details** are provided by the client (vendor list) or captured in-app; every payout/reimbursement requires a verified bank account per payee.
 - One payout provider (RazorpayX) and one rail set at go-live; additional providers/rails are change requests.
 - Opening-balance load is a one-time agreed data set (floats, advances); broader historical migration is out of scope.
 - Cloud AI egress is permitted with redaction (per locked decision); a strictly air-gapped reversal would remove AI features and is a material change.

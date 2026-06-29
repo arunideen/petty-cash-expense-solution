@@ -2,7 +2,7 @@
 
 Solution design and planning documents for a multi-company / multi-branch platform managing **petty cash (imprest floats), employee expenses & reimbursements, and electronic vendor payouts**, governed by a **dynamic approval-matrix engine**, with a built-in **AI assistant ("prompt mode")** and AI-assisted capture, review, and insight.
 
-The platform keeps a lightweight **internal movement ledger** and **exports journals to an existing accounting system** — it does not implement a full general ledger.
+The platform keeps a lightweight **internal movement ledger** and **exports journals to an existing accounting system**. A **Chart of Accounts master** (selectable per transaction and attached to the export) and a **Vendor master with bank-account details** support payment coding and disbursement — it does not implement a full general ledger.
 
 ## Documents
 

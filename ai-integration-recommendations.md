@@ -13,7 +13,7 @@
 |---|---|---|
 | **Functional scope** | Petty cash **+** employee expense/reimbursement **+** vendor payouts | Full operational domain (report §6.3–§6.5), built lean. |
 | **Approval workflow** | **Full dynamic matrix engine** (report §7) | Auto-resolved chains by company/branch/type/amount, RFI, delegation, live add/remove, SLA escalation, immutable amendment log. The largest single component — and the product's differentiator. |
-| **Accounting** | **No full accounting system.** Internal **movement ledger** + **export/integration** to the company's existing accounting system | Drop double-entry GL, chart of accounts, statutory reports, `base_accounting_kit` / `dynamic_accounts_report` / `om_account_budget` / MIS Builder / OCA financial modules. Replace with a simple transaction ledger + journal export adapter. |
+| **Accounting** | **No full accounting system.** Internal **movement ledger** + **export/integration** to the company's existing accounting system | Drop double-entry GL, statutory reports, `base_accounting_kit` / `dynamic_accounts_report` / `om_account_budget` / MIS Builder / OCA financial modules. Keep a **Chart of Accounts master as a coding reference** (account selected per transaction, attached to the export) + a simple movement ledger + journal export adapter — **not** a general ledger. |
 | **AI hosting** | **Cloud LLM (Claude API), redacted context** | Best AI quality; minimized/PII-redacted payloads leave the box; data plane stays on-prem. |
 
 **What "no accounting" actually removes vs. keeps:**
@@ -68,13 +68,13 @@ None of that benefits from running the entire Odoo platform — it would be pure
 
 | Module | Contents | Report ref |
 |---|---|---|
-| **Masters & security** | Company, Branch (custodian/manager), Expense Type & Category (budget-check flags, limits, **export account-code mapping**), Policy rules, Users/roles, branch assignments, record rules, SoD constraints | §4, §6.1, §12 |
+| **Masters & security** | Company, Branch (custodian/manager), Expense Type & Category (budget-check flags, limits, **default CoA account**), **Chart of Accounts master** (code/name/type/ERP ref — coding reference for export, *not* a GL), **Vendor master with bank accounts** (all payees require bank details), Policy rules, Users/roles, branch assignments, record rules, SoD constraints | §4, §6.1, §12 |
 | **Approval engine** (full) | Approval matrix + lines; runtime request lines; **RFI**, **standing + active-approver delegation**, **live add/remove**, **SLA escalation cron**, **immutable amendment log** | §7 |
 | **Petty cash** | Float (imprest) + balance, disbursement vouchers (lines, payee type), top-ups/replenishment, reconciliation (cash count vs book + variance) | §6.3 |
 | **Expense & reimbursement** | Expense / expense report, cash advances + settlement ledger, reimbursement batches | §6.4 |
-| **Vendor payouts** | Provider abstraction (RazorpayX/Cashfree), payout lifecycle, signed webhooks, idempotency, beneficiary KYC/penny-drop, optional TDS | §6.5 |
+| **Vendor payouts** | Provider abstraction (RazorpayX/Cashfree), **beneficiary from vendor/employee master with verified bank account**, payout lifecycle, signed webhooks, idempotency, KYC/penny-drop, optional TDS | §6.5 |
 | **Budget control** | Operational budget + reservation ledger + utilization; off/warn/block enforcement (pre-commitment) | §8 |
-| **Movement ledger + export** | Signed transaction rows, running balances; **journal/transaction export + integration adapter** to external accounting | *new (replaces the GL)* |
+| **Movement ledger + export** | Signed transaction rows, running balances; **CoA account selected at accounting** (default from category) and attached to each row; **journal/transaction export + integration adapter** to external accounting (carries the account code) | *new (replaces the GL)* |
 | **Reporting** | Petty cash register, voucher print, reconciliation statement, expense claim, reimbursement advice, budget utilization, approval SLA/cycle, policy exceptions, payout register, advance ageing | §11 (operational subset; statutory reports drop to the external system) |
 | **Dashboards** | Management dashboard + My Wallet | §9 |
 
@@ -90,7 +90,7 @@ Tool surface (read + **confirmation-gated** writes), e.g.: `get_my_requests`, `g
 ### 5.2 AI capabilities (value-ranked)
 1. **Conversational assistant** (the chat UI) — balances, queues, budgets, status, and confirmation-gated actions.
 2. **Receipt/invoice OCR** — vision + **structured outputs** → typed fields (vendor, date, amount, tax, currency, lines, suggested category) → pre-fills capture.
-3. **Auto-categorization** — Haiku + rules → type/category + export account code.
+3. **Auto-categorization** — Haiku + rules → type/category + **suggested CoA account** (from the CoA master).
 4. **Approver copilot** — summarizes a claim; flags over-budget, missing receipt, abnormal amount, duplicate, requester history; recommends with rationale.
 5. **Duplicate / anomaly / fraud flags** — SQL pre-filter → LLM-as-judge; outlier detection.
 6. **Budget forecasting + narrative** — burn-rate projections; plain-language Q&A over the data; auto-written management summaries.

@@ -45,7 +45,7 @@ Built greenfield on **Supabase** (Auth, Postgres, Row Level Security, Storage, R
 | **Branch Finance** | Branch-level finance ops | + branch-wide read, reimbursement prep, registers |
 | **Finance Manager** | Company finance | + post, budget edit (own companies), matrices read, export |
 | **Payout Releaser** | Releases electronic payouts | + release approved payouts; **must differ from the document's approver (SoD)** |
-| **Administrator** | Configures the system | Masters, matrices, budgets, policies, payout-provider credentials; **no transaction posting (SoD)** |
+| **Administrator** | Configures the system | Masters (incl. **chart of accounts**, **vendors & bank accounts**), matrices, budgets, policies, payout-provider credentials; **no transaction posting (SoD)** |
 | **Auditor** | Oversight | Read-everything, change-nothing |
 
 Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT claims** and enforced by **RLS** at the database, plus SoD checks in the FastAPI write path.
@@ -54,7 +54,7 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 
 ## 3. Scope summary
 
-**In scope:** masters & security; dynamic approval engine; petty cash (floats, vouchers, top-ups, reconciliation); employee expense & reimbursement (incl. advances); vendor electronic payouts; operational budget control; internal movement ledger + accounting export; AI assistant + AI-assisted features; operational reports & dashboards.
+**In scope:** masters & security (companies, branches, types/categories, **chart of accounts**, **vendors with bank accounts**, policies, users); dynamic approval engine; petty cash (floats, vouchers, top-ups, reconciliation); employee expense & reimbursement (incl. advances); vendor electronic payouts; operational budget control; internal movement ledger + accounting export; AI assistant + AI-assisted features; operational reports & dashboards.
 
 **Out of scope:** see §1.2.
 
@@ -66,12 +66,14 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 
 ### 4.1 Masters & security (FR-MAS)
 - **FR-MAS-1 (MUST)** Manage Companies and Branches (code, name, custodian/manager, active).
-- **FR-MAS-2 (MUST)** Manage Expense Types and Categories with: budget-check flag, enforcement mode (off/warn/block), policy limits (per-claim/day/month), receipt-required threshold, and an **export account-code mapping** for the accounting handoff.
+- **FR-MAS-2 (MUST)** Manage Expense Types and Categories with: budget-check flag, enforcement mode (off/warn/block), policy limits (per-claim/day/month), receipt-required threshold, and a **default Chart-of-Accounts account** (from the CoA master, FR-MAS-8) used to pre-select the account when the payment is accounted.
 - **FR-MAS-3 (MUST)** Manage Policy Rules (e.g., grade × category limits) evaluated at submission.
 - **FR-MAS-4 (MUST)** Users carry role + `company_id` + allowed `branch_ids`; enforced via Supabase Auth claims.
 - **FR-MAS-5 (MUST)** **RLS record rules**: users see only their company's data and their allowed branches; employees see only their own documents unless elevated.
 - **FR-MAS-6 (MUST)** Sequences per company+branch+doc type (e.g., `PCV/HQ-NBO/2026/00057`).
 - **FR-MAS-7 (MUST)** Segregation of duties enforced in code: requester ≠ approver; approver ≠ poster; payout releaser ≠ approver; matrix/budget editor cannot approve what they configured.
+- **FR-MAS-8 (MUST)** **Chart of Accounts (CoA) master** — accounts (code, name, type, ERP/external code, parent, active, selectable) per company, **importable from the ERP**. This is a **coding reference for the export only — not a general ledger.** When a payment is accounted, the user selects an account from the CoA **dropdown** (defaulted from the category's account, FR-MAS-2); the chosen account is stored on the movement-ledger row and included in the ERP export (FR-LED).
+- **FR-MAS-9 (MUST)** **Vendor master + bank accounts** — vendors (code, name, tax id, contact, status) each with one or more **bank accounts** (account-holder name, account number, bank/branch, IFSC/SWIFT/routing, UPI VPA, primary flag, verification status, cached provider beneficiary refs). **All payment receivers must have bank-account details:** vendors via the vendor master, employees via their employee record. A reimbursement or payout **cannot be released to a payee without at least one verified bank account** (ties to FR-EX-5, FR-PO-4); verification status feeds KYC/penny-drop.
 
 ### 4.2 Dynamic approval engine (FR-WF) — core differentiator
 - **FR-WF-1 (MUST)** Define **approval matrices** keyed by company + dimensions (branch, expense type, category, department) + amount band + document type, with specificity-based selection.
@@ -98,14 +100,14 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 - **FR-EX-2 (MUST)** Two modes: paid-by-employee → reimburse; paid-from-petty-cash/card.
 - **FR-EX-3 (MUST)** Expense reports run the matrix workflow (FR-WF).
 - **FR-EX-4 (MUST)** **Cash advances** with an outstanding-balance ledger and settlement against later claims.
-- **FR-EX-5 (MUST)** **Reimbursement batches**: select approved+posted items per company/branch, generate payments (or route to payout), mark paid, notify employees.
+- **FR-EX-5 (MUST)** **Reimbursement batches**: select approved+posted items per company/branch, generate payments (or route to payout) to the employee's **verified bank account (FR-MAS-9)**, mark paid, notify employees.
 - **FR-EX-6 (MUST)** Duplicate-claim detection (employee + date + amount + category, plus AI semantic check — see AI-5).
 
 ### 4.5 Vendor electronic payouts (FR-PO)
 - **FR-PO-1 (MUST)** **Provider abstraction** (RazorpayX first; Cashfree pluggable) supporting UPI/IMPS/NEFT/RTGS/card.
 - **FR-PO-2 (MUST)** Payout only from an **approved + posted** document, released by a **Payout Releaser ≠ approver** (SoD).
 - **FR-PO-3 (MUST)** **Idempotency key** mandatory on every create; **signed (HMAC) webhooks**, deduped by event id; status-poll fallback for missed webhooks.
-- **FR-PO-4 (MUST)** Beneficiary **KYC / penny-drop** before first payout; provider credentials stored as secrets, never in source.
+- **FR-PO-4 (MUST)** Beneficiary is drawn from the **vendor master / employee record (FR-MAS-9)** and must have at least one **verified bank account** (KYC / penny-drop) before the first payout; **release is blocked without it**. Provider credentials stored as secrets, never in source.
 - **FR-PO-5 (MUST)** On `processed`: store UTR + fees, reconcile, mark document paid, write to payout register; on `failed/reversed`: reverse and reopen for retry.
 - **FR-PO-6 (SHOULD)** Optional TDS deduction (pay net); INR-only guard configurable.
 
@@ -117,11 +119,12 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 - **FR-BUD-5 (SHOULD)** Budget transfer document (between lines/branches) with its own approval; period-close locks.
 
 ### 4.7 Movement ledger & accounting export (FR-LED)
-- **FR-LED-1 (MUST)** Every posting writes a **movement ledger** row (signed amount, running balance, dimensions: company/branch/type/category/analytic/date/document ref).
+- **FR-LED-1 (MUST)** Every posting writes a **movement ledger** row (signed amount, running balance, dimensions: company/branch/type/category/**CoA account**/analytic/date/document ref).
 - **FR-LED-2 (MUST)** Float/document balances are computed from the ledger (single source of truth for registers and reconciliation).
-- **FR-LED-3 (MUST)** **Journal/transaction export** with category → account-code mapping (FR-MAS-2), in formats per target (CSV + structured API).
+- **FR-LED-3 (MUST)** **Journal/transaction export** carrying the **selected CoA account** per line (FR-MAS-8; defaulted from the category, FR-MAS-2, and confirmable at accounting), in formats per target (CSV + structured API).
 - **FR-LED-4 (MUST)** Pluggable **export adapter** with at least one concrete target at go-live (e.g., CSV or the client's named system); reconciliation report (exported vs posted).
 - **FR-LED-5 (SHOULD)** Export batching, idempotency, and re-export of corrections.
+- **FR-LED-6 (MUST)** At accounting/posting, the user can **select/confirm the CoA account** per line from a dropdown (defaulted from the category); the chosen account is persisted on the ledger row and is **mandatory before export**.
 
 ### 4.8 Reporting & dashboards (FR-RPT)
 - **FR-RPT-1 (MUST)** Operational report pack: Petty Cash Register, Disbursement Voucher print, Reconciliation Statement, Expense Claim print, Reimbursement Advice, Budget Utilization, Approval SLA/Cycle, Policy Exceptions, Vendor Payout Register, Advance Outstanding & Ageing. (PDF + XLSX/CSV.)
@@ -137,7 +140,7 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 ### 5.1 Capabilities
 - **AI-1 (MUST)** **Conversational assistant ("prompt mode")** — natural-language Q&A and actions over the system via an agentic tool-calling loop (Claude Opus 4.8). Read tools (balances, my requests, pending approvals, budget, status, "why rejected") and **confirmation-gated** write tools (create voucher/expense, submit, approve/reject, request top-up, initiate payout).
 - **AI-2 (MUST)** **Receipt/invoice OCR & extraction** — image → typed fields (vendor, date, amount, tax, currency, line items, suggested category) via vision + structured outputs; pre-fills capture; human confirms.
-- **AI-3 (MUST)** **Auto-categorization** — description + receipt → type/category + export account code (Haiku 4.5 + rules).
+- **AI-3 (MUST)** **Auto-categorization** — description + receipt → type/category + **suggested CoA account** (from the CoA master) (Haiku 4.5 + rules).
 - **AI-4 (SHOULD)** **Approver copilot** — summarize a claim; surface over-budget, missing receipt, abnormal amount, duplicate, requester history; recommend with rationale.
 - **AI-5 (SHOULD)** **Duplicate / anomaly / fraud flags** — SQL pre-filter → LLM-as-judge; outlier detection.
 - **AI-6 (SHOULD)** **Budget insight & forecasting** — burn-rate projection, plain-language Q&A over the data, auto-written management summaries.
@@ -176,7 +179,7 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 | **Supabase** | Auth, Postgres, RLS, Storage, Realtime | Self-hosted (recommended) or Cloud — **open decision (§10)**. |
 | **Claude API (Anthropic)** | AI agent, OCR, classification, insight | Opus 4.8 + Haiku 4.5; redacted context. |
 | **Payout provider** | Electronic vendor disbursement | RazorpayX first; Cashfree pluggable. Client owns onboarding/funding. |
-| **External accounting system** | Journal/transaction export | Target named by client (Tally/QuickBooks/SAP/Zoho/CSV). |
+| **External accounting system** | Journal/transaction export; **Chart of Accounts import** | Target named by client (Tally/QuickBooks/SAP/Zoho/CSV). CoA imported from here; export carries the selected account code. |
 | **Email ingestion (optional)** | Invoice → draft document | AI-8, future. |
 
 ---
@@ -189,6 +192,7 @@ Roles, `company_id`, and allowed `branch_ids` are encoded as **Supabase Auth JWT
 - ≥ 60% of receipts auto-extracted with correct category (human-confirmed) within 2 months.
 - 100% of state-changing AI actions confirmed by a human and present in the audit trail (control metric).
 - Zero cross-company/branch data exposure incidents (RLS control metric).
+- 100% of active payees (vendors/employees) hold a **verified bank account** before any payout/reimbursement (control metric).
 
 ---
 
