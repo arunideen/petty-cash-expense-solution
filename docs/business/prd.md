@@ -8,8 +8,8 @@
 | **Version** | 1.0 |
 | **Date** | June 2026 |
 | **Status** | Scope locked |
-| **Companions** | `sow.md`, `workflow-diagram.md`, `ai-integration-recommendations.md` |
-| **Supersedes (context)** | `odoo19-petty-cash-expense-solution-report.md` (original full-Odoo design; this PRD reflects the de-scoped, greenfield direction) |
+| **Companions** | `sow.md`, `../architecture/workflow-diagram.md`, `../architecture/ai-integration-recommendations.md` |
+| **Supersedes (context)** | `../reference/odoo19-petty-cash-expense-solution-report.md` (original full-Odoo design; this PRD reflects the de-scoped, greenfield direction) |
 
 ---
 

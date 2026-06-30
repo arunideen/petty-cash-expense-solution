@@ -8,7 +8,7 @@
 | **Version** | 1.0 |
 | **Date** | June 2026 |
 | **Status** | For review / sign-off |
-| **Companions** | `prd.md`, `workflow-diagram.md`, `ai-integration-recommendations.md` |
+| **Companions** | `prd.md`, `../architecture/workflow-diagram.md`, `../architecture/ai-integration-recommendations.md` |
 | **Indicative start** | Q3 2026 (timeline below is relative to kickoff) |
 
 ---
@@ -17,7 +17,7 @@
 
 The client requires a controlled, auditable system for **petty cash, employee expenses & reimbursements, and electronic vendor payouts**, governed by a **dynamic approval-matrix engine**, with an **AI assistant** for conversational operation and assisted capture/review/insight.
 
-A prior design (`odoo19-petty-cash-expense-solution-report.md`) proposed an Odoo-based build with a full accounting stack. The client has since **de-scoped the accounting system**: the platform will keep an **internal movement ledger** and **export journals to the client's existing accounting system**, rather than implement a general ledger. With accounting removed, the build is delivered **greenfield** on Supabase + FastAPI + Next.js + Claude — leaner and a better fit for the AI layer.
+A prior design (`../reference/odoo19-petty-cash-expense-solution-report.md`) proposed an Odoo-based build with a full accounting stack. The client has since **de-scoped the accounting system**: the platform will keep an **internal movement ledger** and **export journals to the client's existing accounting system**, rather than implement a general ledger. With accounting removed, the build is delivered **greenfield** on Supabase + FastAPI + Next.js + Claude — leaner and a better fit for the AI layer.
 
 ---
 

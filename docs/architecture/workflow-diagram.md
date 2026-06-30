@@ -1,7 +1,7 @@
 # Workflow & Architecture Diagrams
 ## Petty Cash · Expense · Payouts platform with dynamic approval engine + AI assistant
 
-**Companion to:** `prd.md`, `sow.md`, `ai-integration-recommendations.md`
+**Companion to:** `../business/prd.md`, `../business/sow.md`, `ai-integration-recommendations.md`
 **Date:** June 2026 · **Status:** reflects locked scope (greenfield, Supabase + FastAPI + Next.js + Claude)
 
 > Diagrams are [Mermaid](https://mermaid.js.org/). They render in GitHub, VS Code (Mermaid preview), and most Markdown viewers.
@@ -227,4 +227,4 @@ flowchart TD
 
 ---
 
-*These diagrams are the visual companion to the PRD (`prd.md`) and SOW (`sow.md`).*
+*These diagrams are the visual companion to the PRD (`../business/prd.md`) and SOW (`../business/sow.md`).*

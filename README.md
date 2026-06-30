@@ -8,11 +8,13 @@ The platform keeps a lightweight **internal movement ledger** and **exports jour
 
 | File | Purpose |
 |---|---|
-| [`ai-integration-recommendations.md`](ai-integration-recommendations.md) | Scoped solution architecture + AI integration plan |
-| [`prd.md`](prd.md) | Product Requirements Document |
-| [`sow.md`](sow.md) | Statement of Work |
-| [`workflow-diagram.md`](workflow-diagram.md) | Architecture & workflow diagrams (Mermaid) |
-| [`odoo19-petty-cash-expense-solution-report.md`](odoo19-petty-cash-expense-solution-report.md) | Original full-Odoo design (reference / superseded) |
+| [`docs/business/value-proposition.md`](docs/business/value-proposition.md) | Pros, problems solved & selling points (positioning) |
+| [`docs/architecture/ai-integration-recommendations.md`](docs/architecture/ai-integration-recommendations.md) | Scoped solution architecture + AI integration plan |
+| [`docs/business/prd.md`](docs/business/prd.md) | Product Requirements Document |
+| [`docs/business/sow.md`](docs/business/sow.md) | Statement of Work |
+| [`docs/architecture/workflow-diagram.md`](docs/architecture/workflow-diagram.md) | Architecture & workflow diagrams (Mermaid) |
+| [`mockups/`](mockups/index.html) | UI mockups of all 14 screens (open `mockups/index.html`) |
+| [`docs/reference/odoo19-petty-cash-expense-solution-report.md`](docs/reference/odoo19-petty-cash-expense-solution-report.md) | Original full-Odoo design (reference / superseded) |
 
 ## Stack (planned)
 

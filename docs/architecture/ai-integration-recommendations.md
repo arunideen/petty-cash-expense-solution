@@ -1,7 +1,7 @@
 # Scoped Solution Architecture + AI Integration Plan
 ## Petty Cash · Expense · Payouts platform with a dynamic approval engine and an AI assistant
 
-**Companion to:** `odoo19-petty-cash-expense-solution-report.md` (the original full-Odoo design)
+**Companion to:** `../reference/odoo19-petty-cash-expense-solution-report.md` (the original full-Odoo design)
 **Status:** Scope locked (see §1) — architecture & phased plan
 **Date:** June 2026
 
@@ -144,4 +144,4 @@ Scope is now firm. The natural next action is **Phase 0**: stand up Supabase (Au
 
 ---
 
-*Supersedes the AI-options draft. The original full-Odoo design remains in `odoo19-petty-cash-expense-solution-report.md` for reference; this document reflects the locked, de-scoped direction.*
+*Supersedes the AI-options draft. The original full-Odoo design remains in `../reference/odoo19-petty-cash-expense-solution-report.md` for reference; this document reflects the locked, de-scoped direction.*
